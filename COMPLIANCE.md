@@ -92,6 +92,12 @@ satisfies it. Run `npm run submit:check` for the automated version.
       `demo/threadline-live-demo.mp4` (1:05, 1920×1080, H.264/AAC) — issue CLSD-3
       on the deployed app: 0/100 → record decision → 14/100 → reload persists →
       Evidence Board, drift scan, all tabs. Transcript + SRT included.
+- [x] Public GitHub repository (MIT): https://github.com/mimimoneydev/threadline-context-of-record
+      — README with banner, license badge at top, languages, live screenshots,
+      architecture + data-flow diagrams (PNG + animated GIF), colorful summary card.
+- [x] README visual assets rendered from `docs/diagrams/*.html` via
+      `scripts/render-readme-assets.mjs` (`docs/banner.png`, `docs/architecture.png|gif`,
+      `docs/data-flow.png|gif`, `docs/readme-summary.png`).
 - [ ] Upload `demo/threadline-live-demo.mp4` to YouTube as **public** and paste
       the URL into Devpost (original `demo/threadline-demo.mp4` kept as backup).
 - [ ] Paste the Devpost form from `DEVPOST_FORM.md` and submit.
