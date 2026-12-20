@@ -1,0 +1,38 @@
+{
+  "name": "threadline-codegeist-2026",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Threadline - Context of Record for regulated engineering teams. Atlassian Forge app built for Codegeist 2026.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "verify": "node scripts/verify.mjs",
+    "demo": "node scripts/demo-server.mjs",
+    "lint:forge": "forge lint",
+    "set-app-id": "node scripts/set-app-id.mjs",
+    "manifest:core": "node scripts/use-manifest.mjs core",
+    "manifest:full": "node scripts/use-manifest.mjs full",
+    "seed": "node scripts/seed-demo-data.mjs",
+    "record:demo": "node scripts/record-demo.mjs",
+    "record:live": "node scripts/record-live-demo.mjs",
+    "build:live-video": "node scripts/build-live-demo.mjs",
+    "screenshots": "node scripts/capture-screenshots.mjs",
+    "brand": "node scripts/render-brand.mjs",
+    "submit:check": "node scripts/verify.mjs --submission"
+  },
+  "dependencies": {
+    "@forge/api": "^8.4.0",
+    "@forge/bridge": "^4.3.0",
+    "@forge/kvs": "^1.1.0",
+    "@forge/resolver": "^1.6.0",
+    "@forge/teamwork-graph": "^5.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

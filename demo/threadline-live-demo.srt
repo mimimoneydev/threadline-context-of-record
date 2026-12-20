@@ -1,0 +1,68 @@
+1
+00:00:05,900 --> 00:00:08,850
+Live Jira issue on a real Atlassian site — CLSD-3: “export question on abc”
+
+2
+00:00:08,950 --> 00:00:11,650
+Context Confidence 0/100 (grade D) · 3 blocking gaps · 6 open gaps
+
+3
+00:00:11,750 --> 00:00:14,250
+Six links of context: requirement, decision, implementation,
+verification, risk, approval
+
+4
+00:00:14,350 --> 00:00:15,550
+Opening Record decision of record
+
+5
+00:00:15,650 --> 00:00:20,550
+Typing the decision of record — source URL, decision maker, rationale
+
+6
+00:00:20,650 --> 00:00:23,000
+Saving — the panel recomputes the score live
+
+7
+00:00:23,150 --> 00:00:27,650
+Score rises 0 → 14/100 · open gaps 6 → 5 · blocking gaps 3 → 2
+
+8
+00:00:27,800 --> 00:00:29,650
+Reloading the page to verify persistence…
+
+9
+00:00:30,000 --> 00:00:32,450
+After a full reload: still 14/100 — the decision persisted in Forge KVS
+
+10
+00:00:32,600 --> 00:00:35,450
+Opening the project page — the Threadline Evidence Board
+
+11
+00:00:35,550 --> 00:00:38,000
+Run drift scan — live drift events across the project
+
+12
+00:00:38,100 --> 00:00:41,150
+Traceability matrix — one-click CSV export
+
+13
+00:00:41,250 --> 00:00:44,250
+Context drift timeline
+
+14
+00:00:44,350 --> 00:00:47,250
+Audit pack — timestamped JSON with disclaimer
+
+15
+00:00:47,350 --> 00:00:50,300
+Diagnostics — Teamwork Graph status
+
+16
+00:00:50,400 --> 00:00:53,800
+Threadline Auditor — the Rovo agent’s conversation transcript
+
+17
+00:00:53,900 --> 00:00:58,850
+Back to the Board — one unbroken thread from requirement to approval

@@ -1,0 +1,396 @@
+# Threadline - Context of Record for regulated engineering teams
+# Codegeist 2026 | Category: Apps for Specialized Industries
+#
+# Before deploying, replace app.id with your own Forge app ID:
+#   npm run set-app-id -- ari:cloud:ecosystem::app/<your-uuid>
+# If your tenant cannot deploy graph:connector, run: npm run manifest:core
+app:
+  id: "ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000"
+  runtime:
+    name: nodejs24.x
+    memoryMB: 512
+    architecture: arm64
+
+permissions:
+  scopes:
+    # --- Jira product data (core path, always available) ---
+    - "read:jira-work"
+    - "write:jira-work"
+    - "read:jira-user"
+    # --- Teamwork Graph: per-object-type READ scopes (consumes the graph) ---
+    - "read:graph:issue:jira"
+    - "read:graph:issue-comment:jira"
+    - "read:graph:project:jira"
+    - "read:graph:page:confluence"
+    - "read:graph:user:atlassian"
+    - "read:graph:team:atlassian"
+    - "read:graph:goal:atlassian"
+    - "read:graph:document:external"
+    - "read:graph:pull-request:external"
+    - "read:graph:build:external"
+    - "read:graph:deployment:external"
+    - "read:graph:vulnerability:external"
+    # --- Teamwork Graph connector object scopes (connects data INTO the graph) ---
+    - "write:object:jira"
+    - "read:object:jira"
+    - "delete:object:jira"
+
+modules:
+  # ---------------------------------------------------------------------------
+  # 1. Product UI (Custom UI, single shared bundle, renders two surfaces)
+  # ---------------------------------------------------------------------------
+  jira:issuePanel:
+    - key: threadline-issue-panel
+      title: "Threadline - Context of Record"
+      resource: main
+      resolver:
+        function: resolver
+      icon: resource:icons;threadline.svg
+      viewportSize: large
+
+  jira:projectPage:
+    - key: threadline-evidence-board
+      title: Threadline
+      resource: main
+      resolver:
+        function: resolver
+      icon: resource:icons;threadline.svg
+      layout: native
+
+  # ---------------------------------------------------------------------------
+  # 2. Bonus: Best Agents - Rovo / Assignable agents
+  #    rovo:agent + reusable rovo:skill + action modules
+  # ---------------------------------------------------------------------------
+  rovo:agent:
+    - key: threadline-auditor
+      name: Threadline Auditor
+      description: >-
+        Traces a work item back to the requirement, decision, verification
+        evidence and approval behind it. Explains the "why", finds context gaps
+        and produces audit-ready traceability for regulated teams.
+      icon: resource:icons;agent.svg
+      prompt: resource:agent-resources;prompts/auditor.txt
+      conversationStarters:
+        - "Why did we build MED-142 this way?"
+        - "Which work items are not audit-ready?"
+        - "Show me the traceability matrix for the MED project"
+        - "Which decisions have been superseded?"
+      actions:
+        - get-context-score
+        - explain-decision-history
+        - list-context-gaps
+        - get-traceability-matrix
+        - find-superseded-decisions
+        - get-audit-pack
+        - record-decision-of-record
+        - record-verification-evidence
+        - record-approval
+        - run-drift-scan
+      skills:
+        - audit-readiness
+        - impact-analysis
+      followUpPrompt: >-
+        Suggest one concrete next step that would raise the context confidence
+        score of the work item we just discussed.
+
+  rovo:skill:
+    - key: audit-readiness
+      source:
+        dir: skills/audit-readiness
+      dependencies:
+        tools:
+          - get-context-score
+          - list-context-gaps
+          - get-traceability-matrix
+          - get-audit-pack
+    - key: impact-analysis
+      source:
+        dir: skills/impact-analysis
+      dependencies:
+        tools:
+          - explain-decision-history
+          - find-superseded-decisions
+          - run-drift-scan
+          - get-context-score
+
+  # ---------------------------------------------------------------------------
+  # 3. Bonus: Best app with Atlassian MCP
+  #    One MCP server exposing every Rovo action as a tool for Rovo Studio and
+  #    third-party MCP clients at https://mcp.atlassian.com/forge/<appId>
+  # ---------------------------------------------------------------------------
+  rovo:mcp:
+    - key: threadline-mcp
+      name: Threadline Context MCP
+      tools:
+        - get-context-score
+        - explain-decision-history
+        - list-context-gaps
+        - get-traceability-matrix
+        - find-superseded-decisions
+        - get-audit-pack
+        - record-decision-of-record
+        - record-verification-evidence
+        - record-approval
+        - run-drift-scan
+
+  # ---------------------------------------------------------------------------
+  # 4. Rovo actions - also the MCP tool implementations
+  # ---------------------------------------------------------------------------
+  action:
+    - key: get-context-score
+      name: Get context confidence score
+      function: getContextScoreFn
+      actionVerb: GET
+      description: >-
+        Compute the Threadline Context Confidence Score (0-100) for a Jira work
+        item, with a link-by-link breakdown of requirement, decision,
+        implementation, verification, risk and approval evidence. Use this when
+        a user asks whether a work item is audit-ready, why its score is low,
+        or what context is missing.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: "The Jira issue key, for example MED-142."
+        standard:
+          title: Compliance standard
+          type: string
+          required: false
+          description: "One of: ISO13485, IEC62304, ISO26262, CFR21, GENERIC."
+
+    - key: explain-decision-history
+      name: Explain decision history
+      function: explainDecisionFn
+      actionVerb: GET
+      description: >-
+        Reconstruct the chronological "why" behind a work item: linked decision
+        documents, comments, superseded decisions, owners and the goal the work
+        serves. Use for questions such as "why did we build it this way?".
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: "The Jira issue key to explain."
+
+    - key: list-context-gaps
+      name: List context gaps
+      function: listGapsFn
+      actionVerb: GET
+      description: >-
+        List work items in a project with missing or stale context, ranked by
+        audit risk. Returns the exact gap for each item and a suggested fix.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: "The Jira project key, for example MED."
+        maxScore:
+          title: Maximum score
+          type: integer
+          required: false
+          description: "Only return items at or below this score (0-100)."
+
+    - key: get-traceability-matrix
+      name: Get traceability matrix
+      function: matrixFn
+      actionVerb: GET
+      description: >-
+        Produce an audit-ready traceability matrix for a project: one row per
+        work item with requirement, decision, implementation, verification,
+        risk and approval columns and their evidence URLs.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: "The Jira project key."
+        format:
+          title: Output format
+          type: string
+          required: false
+          description: "json or csv. Defaults to json."
+
+    - key: find-superseded-decisions
+      name: Find superseded decisions
+      function: supersededFn
+      actionVerb: GET
+      description: >-
+        Find work items still being executed against a decision that has since
+        been superseded, withdrawn, or whose owner has left the team. This is
+        the highest-severity form of context drift.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: "The Jira project key."
+
+    - key: get-audit-pack
+      name: Get audit pack
+      function: auditPackFn
+      actionVerb: GET
+      description: >-
+        Assemble a complete audit pack for a project and standard: executive
+        summary, coverage percentages, traceability matrix, open gaps, drift
+        events and a generated-at timestamp.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: "The Jira project key."
+        standard:
+          title: Compliance standard
+          type: string
+          required: false
+          description: "ISO13485, IEC62304, ISO26262, CFR21 or GENERIC."
+
+    - key: record-decision-of-record
+      name: Record decision of record
+      function: recordDecisionFn
+      actionVerb: CREATE
+      description: >-
+        Record the authoritative decision behind a work item, with the source
+        URL, rationale and decision maker. Use when a user confirms which
+        document is the current decision of record.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: "The Jira issue key."
+        sourceUrl:
+          title: Decision document URL
+          type: string
+          required: true
+          description: "URL of the Confluence page or external decision record."
+        rationale:
+          title: Rationale
+          type: string
+          required: true
+          description: "Short statement of what was decided and why."
+        decidedBy:
+          title: Decision maker
+          type: string
+          required: true
+          description: "Name or account ID of the decision maker."
+
+    - key: record-verification-evidence
+      name: Record verification evidence
+      function: recordEvidenceFn
+      actionVerb: CREATE
+      description: >-
+        Attach verification evidence (test run, validation report, CI build) to
+        a work item and push it into the Teamwork Graph as a connected object.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: "The Jira issue key."
+        evidenceUrl:
+          title: Evidence URL
+          type: string
+          required: true
+          description: "URL of the test run, report or build."
+        evidenceType:
+          title: Evidence type
+          type: string
+          required: true
+          description: "unit-test, integration-test, validation, ci-build or manual-signoff."
+        summary:
+          title: Summary
+          type: string
+          required: true
+          description: "One-line result of the evidence."
+
+    - key: record-approval
+      name: Record approval
+      function: recordApprovalFn
+      actionVerb: CREATE
+      description: >-
+        Record a named approval on a work item (the e-signature-equivalent step
+        in a regulated workflow), including the approver and a statement.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: "The Jira issue key."
+        approver:
+          title: Approver
+          type: string
+          required: true
+          description: "Name or account ID of the approver."
+        statement:
+          title: Approval statement
+          type: string
+          required: true
+          description: "What exactly was approved."
+
+    - key: run-drift-scan
+      name: Run context drift scan
+      function: driftScanFn
+      actionVerb: TRIGGER
+      description: >-
+        Recompute context confidence for a project and record which items
+        changed since the previous scan, so teams can see context that went
+        stale overnight rather than discovering it during an audit.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: "The Jira project key. Leave blank to scan all tracked projects."
+        note:
+          title: Note
+          type: string
+          required: false
+          description: "Optional note to attach to this scan."
+
+  # ---------------------------------------------------------------------------
+  # 5. Bonus: Best apps with Teamwork Graph integration (INGEST side)
+  #    graph:connector + webtrigger + connector SDK graph.setObjects()
+  # ---------------------------------------------------------------------------
+  scheduledTrigger:
+    - key: threadline-nightly-drift
+      function: driftScanFn
+      interval: day
+
+  # ---------------------------------------------------------------------------
+  # 6. Forge functions - all handlers live in src/index.js
+  # ---------------------------------------------------------------------------
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: getContextScoreFn
+      handler: index.getContextScore
+    - key: explainDecisionFn
+      handler: index.explainDecisionHistory
+    - key: listGapsFn
+      handler: index.listContextGaps
+    - key: matrixFn
+      handler: index.getTraceabilityMatrix
+    - key: supersededFn
+      handler: index.findSupersededDecisions
+    - key: auditPackFn
+      handler: index.getAuditPack
+    - key: recordDecisionFn
+      handler: index.recordDecision
+    - key: recordEvidenceFn
+      handler: index.recordEvidence
+    - key: recordApprovalFn
+      handler: index.recordApproval
+    - key: driftScanFn
+      handler: index.runDriftScan
+
+resources:
+  - key: main
+    path: static/threadline/build
+  - key: icons
+    path: static/threadline/assets
+  - key: agent-resources
+    path: resources

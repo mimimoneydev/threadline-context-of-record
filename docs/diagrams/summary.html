@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1440px; height: 720px; overflow: hidden; background: #0B1220; }
+  body { font-family: 'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #F8FAFC; position: relative; }
+  .bg { position: absolute; inset: 0; background:
+      radial-gradient(900px 500px at 0% 0%, rgba(94,123,255,.22), transparent 60%),
+      radial-gradient(900px 520px at 100% 100%, rgba(18,184,166,.18), transparent 60%); }
+  .head { position: absolute; left: 40px; top: 30px; display: flex; align-items: center; gap: 16px; }
+  .head svg { width: 52px; height: 52px; }
+  .head h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.4px; }
+  .head p { font-size: 14px; color: #9FB0CC; margin-top: 2px; }
+  .tag { position: absolute; right: 40px; top: 40px; font-size: 12px; font-weight: 700; letter-spacing: 1.8px; color: #0B1220; background: #F5C451; padding: 7px 14px; border-radius: 999px; }
+  .grid { position: absolute; left: 40px; top: 112px; width: 1360px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .tile { height: 176px; border-radius: 14px; padding: 16px 16px 14px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.09); border-top: 4px solid var(--c); position: relative; overflow: hidden; }
+  .tile::after { content: ''; position: absolute; right: -40px; top: -40px; width: 140px; height: 140px; border-radius: 50%; background: var(--c); opacity: .13; filter: blur(6px); }
+  .tile .n { font-size: 11px; font-weight: 700; letter-spacing: 1.8px; color: var(--c); }
+  .tile h3 { margin-top: 6px; font-size: 19px; font-weight: 700; color: #F1F5FB; }
+  .tile p { margin-top: 7px; font-size: 13px; line-height: 1.42; color: #A9B9D6; position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="head">
+    <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="st" x1="120" y1="176" x2="380" y2="256" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5E7BFF"/><stop offset="1" stop-color="#8E7CFF"/></linearGradient>
+        <linearGradient id="sb" x1="120" y1="336" x2="380" y2="256" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#12B8A6"/><stop offset="1" stop-color="#3FD9C4"/></linearGradient>
+      </defs>
+      <rect x="0" y="0" width="512" height="512" rx="116" fill="#0B1826"/>
+      <path d="M120 176 H196 C250 176 258 256 312 256 H356" fill="none" stroke="url(#st)" stroke-width="24" stroke-linecap="round"/>
+      <path d="M120 336 H196 C250 336 258 256 312 256 H356" fill="none" stroke="url(#sb)" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="120" cy="176" r="17" fill="#5E7BFF"/><circle cx="120" cy="336" r="17" fill="#12B8A6"/>
+      <circle cx="386" cy="256" r="32" fill="#F5C451"/>
+      <path d="M373 257 l9 9 l18 -20" fill="none" stroke="#0B1220" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div>
+      <h1>Threadline — README at a glance</h1>
+      <p>Every section of this README, on one colorful page</p>
+    </div>
+  </div>
+  <div class="tag">CODEGEIST 2026</div>
+
+  <div class="grid">
+    <div class="tile" style="--c:#F26D6D;"><div class="n">01 · PROBLEM</div><h3>Audit scramble</h3><p>Regulated teams lose weeks reconstructing why a change was made — and whether its evidence is still valid.</p></div>
+    <div class="tile" style="--c:#5E7BFF;"><div class="n">02 · SOLUTION</div><h3>Context Confidence</h3><p>Six links of context scored 0–100 with grades A–D, blocking gaps and a fix for every broken link.</p></div>
+    <div class="tile" style="--c:#8E7CFF;"><div class="n">03 · FEATURES</div><h3>Two surfaces, one bundle</h3><p>Issue panel · Evidence Board · traceability CSV · audit pack · drift timeline · Rovo agent · MCP tools.</p></div>
+    <div class="tile" style="--c:#12B8A6;"><div class="n">04 · APPLICABILITY</div><h3>Regulated engineering</h3><p>Medical devices (ISO 13485, IEC 62304), automotive (ISO 26262), pharma &amp; finance (21 CFR Part 11).</p></div>
+    <div class="tile" style="--c:#4C8DFF;"><div class="n">05 · ARCHITECTURE</div><h3>One Forge app</h3><p>Custom UI, Rovo agent + skills, Atlassian MCP server, Teamwork Graph read &amp; ingest, KVS, automation.</p></div>
+    <div class="tile" style="--c:#22C7E0;"><div class="n">06 · DATA FLOW</div><h3>Collect → Score → Act</h3><p>Evidence in, six-link model, pure scoring, registry of record — plus a drift &amp; graph feedback loop.</p></div>
+    <div class="tile" style="--c:#34D399;"><div class="n">07 · LIVE PROOF</div><h3>Recorded on production</h3><p>Real Jira issue: 0 → 14/100 after recording a decision; still 14/100 after a full page reload.</p></div>
+    <div class="tile" style="--c:#F5C451;"><div class="n">08 · TECH STACK</div><h3>JavaScript everywhere</h3><p>Forge functions + Custom UI in JS, HTML/CSS, YAML manifest, esbuild, Node test runner, Atlassian APIs.</p></div>
+    <div class="tile" style="--c:#F472B6;"><div class="n">09 · TRY IT</div><h3>Install on any site</h3><p>One-click install link for judges; works on an empty site with the labelled Aurora demo dataset.</p></div>
+    <div class="tile" style="--c:#A3E635;"><div class="n">10 · QUALITY</div><h3>Tested &amp; verified</h3><p>21 unit + integration tests, 29 submission-readiness checks, live production smoke test.</p></div>
+    <div class="tile" style="--c:#FB923C;"><div class="n">11 · DEMO VIDEO</div><h3>1:05 live walkthrough</h3><p>1080p, narrated, captioned — the deployed app in a real Jira site, from launch to audit pack.</p></div>
+    <div class="tile" style="--c:#FBBF24;"><div class="n">12 · LICENSE</div><h3>MIT</h3><p>Open source. Use it, fork it, ship it — with attribution.</p></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Threadline</title>
+    <link rel="icon" href="./assets/threadline.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="topbar">
+        <div class="brand">
+          <img src="./assets/threadline.svg" alt="" class="brand-mark" width="26" height="26" />
+          <div>
+            <div class="brand-name">Threadline</div>
+            <div class="brand-sub">Context of Record</div>
+          </div>
+        </div>
+        <div id="mode-pill" class="pill pill-muted">loading…</div>
+      </header>
+      <main id="view" class="view">
+        <div class="skeleton">Connecting to Threadline…</div>
+      </main>
+      <footer class="disclaimer">
+        Threadline assembles evidence from linked sources. It does not certify compliance or provide a regulated electronic signature.
+      </footer>
+    </div>
+    <div id="modal-root"></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

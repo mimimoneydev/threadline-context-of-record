@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1600px; height: 420px; overflow: hidden; background: #0B1220; }
+  body { font-family: 'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #F8FAFC; position: relative; }
+  .bg { position: absolute; inset: 0; background:
+      radial-gradient(900px 520px at 12% 0%, rgba(94,123,255,.34), transparent 62%),
+      radial-gradient(820px 520px at 96% 110%, rgba(18,184,166,.28), transparent 62%); }
+  .grid { position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(ellipse 85% 90% at 45% 50%, #000 25%, transparent 88%);
+      mask-image: radial-gradient(ellipse 85% 90% at 45% 50%, #000 25%, transparent 88%); }
+  .wrap { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 76px; gap: 44px; }
+  .mark { width: 168px; height: 168px; flex: none; filter: drop-shadow(0 22px 44px rgba(0,0,0,.55)); }
+  .txt h1 { font-size: 124px; font-weight: 700; letter-spacing: -4px; line-height: .95; }
+  .sub { margin-top: 14px; font-size: 24px; font-weight: 600; letter-spacing: 11px; color: #94A3B8; padding-left: 4px; }
+  .pitch { margin-top: 18px; font-size: 27px; font-weight: 500; color: #CBD5E1; }
+  .pitch b { color: #F5C451; font-weight: 600; }
+  .chips { position: absolute; right: 76px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+  .chip { font-size: 15px; font-weight: 600; letter-spacing: 1.4px; color: #CBD5E1; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); border-radius: 999px; padding: 8px 16px; }
+  .chip.gold { color: #0B1220; background: #F5C451; border-color: #F5C451; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="grid"></div>
+  <div class="wrap">
+    <svg class="mark" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bt" x1="120" y1="176" x2="380" y2="256" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5E7BFF"/><stop offset="1" stop-color="#8E7CFF"/></linearGradient>
+        <linearGradient id="bb" x1="120" y1="336" x2="380" y2="256" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#12B8A6"/><stop offset="1" stop-color="#3FD9C4"/></linearGradient>
+      </defs>
+      <rect x="0" y="0" width="512" height="512" rx="116" fill="#0B1220"/>
+      <rect x="10" y="10" width="492" height="492" rx="108" fill="none" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="2"/>
+      <path d="M120 176 H196 C250 176 258 256 312 256 H356" fill="none" stroke="url(#bt)" stroke-width="24" stroke-linecap="round"/>
+      <path d="M120 336 H196 C250 336 258 256 312 256 H356" fill="none" stroke="url(#bb)" stroke-width="24" stroke-linecap="round"/>
+      <circle cx="120" cy="176" r="17" fill="#5E7BFF"/><circle cx="120" cy="336" r="17" fill="#12B8A6"/>
+      <circle cx="206" cy="176" r="9" fill="#A9B8FF"/><circle cx="206" cy="336" r="9" fill="#7FE6D8"/>
+      <circle cx="386" cy="256" r="32" fill="#F5C451"/>
+      <path d="M373 257 l9 9 l18 -20" fill="none" stroke="#0B1220" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="txt">
+      <h1>Threadline</h1>
+      <div class="sub">CONTEXT OF RECORD</div>
+      <div class="pitch"><b>Context Confidence</b> is to traceability what test coverage is to code.</div>
+    </div>
+  </div>
+  <div class="chips">
+    <div class="chip gold">CODEGEIST 2026</div>
+    <div class="chip">APPS FOR SPECIALIZED INDUSTRIES</div>
+    <div class="chip">ATLASSIAN FORGE · JIRA · ROVO · MCP · TEAMWORK GRAPH</div>
+  </div>
+</body>
+</html>

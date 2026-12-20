@@ -1,0 +1,14 @@
+# dependencies
+node_modules/
+
+# local tooling / recordings / editor state
+.recordings/
+.forge/
+.workbuddy-ai/
+.DS_Store
+*.log
+.env
+.env.*
+
+# raw screen-recording intermediates (final videos live in demo/)
+demo/live-video-raw/

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Threadline — System Architecture</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1440px; height: 920px; overflow: hidden; background: #0B1220; }
+  body { font-family: 'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #E8EEF9; position: relative; }
+  .bg { position: absolute; inset: 0; background:
+      radial-gradient(1100px 620px at 8% -10%, rgba(94,123,255,.20), transparent 62%),
+      radial-gradient(1000px 620px at 100% 110%, rgba(18,184,166,.16), transparent 62%); }
+  .grid { position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.032) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.032) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 30%, transparent 85%);
+      mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 30%, transparent 85%); }
+
+  .title { position: absolute; left: 36px; top: 26px; }
+  .title h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.6px; }
+  .title p { margin-top: 6px; font-size: 16px; color: #9FB0CC; }
+  .brand { position: absolute; right: 36px; top: 34px; text-align: right; }
+  .brand .b1 { font-size: 12px; font-weight: 700; letter-spacing: 2.2px; color: #0B1220; background: #F5C451; padding: 6px 12px; border-radius: 999px; display: inline-block; }
+  .brand .b2 { margin-top: 8px; font-size: 12px; letter-spacing: 1.6px; color: #6F82A3; }
+
+  .colhead { position: absolute; font-size: 12px; font-weight: 700; letter-spacing: 2.2px; color: #7E93B8; }
+
+  .card { position: absolute; background: #121C32; border: 1px solid #24324F; border-radius: 12px; padding: 12px 14px; transition: opacity .35s ease, border-color .35s ease, box-shadow .35s ease, background .35s ease; }
+  .card .t { font-size: 16px; font-weight: 600; color: #EEF3FC; line-height: 1.2; }
+  .card .s { margin-top: 5px; font-size: 12.5px; color: #93A6C6; line-height: 1.32; }
+  .card .n { font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: #5E7BFF; margin-bottom: 4px; }
+  .card.blue { border-color: rgba(94,123,255,.55); background: #14203C; }
+  .card.teal { border-color: rgba(18,184,166,.5); background: #10222B; }
+  .card.amber { border-color: rgba(245,196,81,.55); background: #1E1D2A; }
+  .card.small { padding: 11px 13px; }
+
+  .appbox { position: absolute; left: 320px; top: 112px; width: 800px; height: 772px; border: 1.5px solid #33508C; border-radius: 18px; background: rgba(17,28,52,.72); box-shadow: 0 24px 60px rgba(0,0,0,.35); transition: opacity .35s ease, box-shadow .35s ease, border-color .35s ease; }
+  .appbox .head { position: absolute; left: 24px; top: 18px; right: 24px; display: flex; align-items: center; justify-content: space-between; }
+  .appbox .head .h { font-size: 20px; font-weight: 700; letter-spacing: .2px; }
+  .appbox .head .h span { color: #7E93B8; font-weight: 500; font-size: 14px; margin-left: 10px; }
+  .pill { font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: #8FF0E0; border: 1px solid rgba(18,184,166,.5); background: rgba(18,184,166,.12); padding: 5px 10px; border-radius: 999px; }
+  .bandlabel { position: absolute; left: 24px; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #6F86AE; }
+
+  .rel { position: absolute; left: 24px; top: 628px; width: 752px; height: 120px; border: 1px dashed #2C3F63; border-radius: 12px; padding: 12px 16px; }
+  .rel .h { font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #F5C451; }
+  .rel ul { margin-top: 7px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 22px; list-style: none; }
+  .rel li { font-size: 12.5px; color: #A9B9D6; line-height: 1.3; padding-left: 14px; position: relative; }
+  .rel li::before { content: ''; position: absolute; left: 0; top: 6px; width: 6px; height: 6px; border-radius: 50%; background: #12B8A6; }
+
+  .foot { position: absolute; left: 36px; right: 36px; bottom: 14px; display: flex; justify-content: space-between; font-size: 11.5px; color: #5F7396; }
+
+  svg.arrows { position: absolute; inset: 0; width: 1440px; height: 920px; pointer-events: none; }
+  .arrow { transition: opacity .35s ease; }
+  .arrow path { fill: none; stroke: #3A4E74; stroke-width: 2; }
+  .arrow.flow path { stroke-dasharray: 7 7; }
+  .arrow.blue path { stroke: #5E7BFF; }
+  .arrow.amber path { stroke: #F5C451; }
+  .arrow.teal path { stroke: #12B8A6; }
+  .arrow.flow.on path { animation: dash 0.9s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset: -14; } }
+  .lbl { font-family: 'Avenir Next', Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 1.2px; fill: #6F86AE; }
+
+  /* ---- animation mode ---- */
+  body.anim [data-step] { opacity: .2; }
+  body.anim [data-step].on { opacity: 1; }
+  body.anim .appbox[data-step] { opacity: 1; }
+  body.anim .appbox[data-step].on { box-shadow: 0 0 0 2px rgba(94,123,255,.55), 0 24px 60px rgba(0,0,0,.4); border-color: #5E7BFF; }
+  body.anim .card.on { box-shadow: 0 0 0 2px rgba(94,123,255,.45), 0 10px 30px rgba(0,0,0,.35); }
+  body.anim .card.amber.on { box-shadow: 0 0 0 2px rgba(245,196,81,.55), 0 10px 30px rgba(0,0,0,.35); }
+  body.anim .card.teal.on { box-shadow: 0 0 0 2px rgba(18,184,166,.5), 0 10px 30px rgba(0,0,0,.35); }
+  .caption { position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); background: rgba(11,18,32,.92); border: 1px solid #2C3F63; border-radius: 999px; padding: 9px 20px; font-size: 14px; font-weight: 600; color: #E8EEF9; white-space: nowrap; display: none; }
+  .caption b { color: #F5C451; margin-right: 8px; }
+  body.anim .caption { display: block; }
+  body.anim .foot { display: none; }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="grid"></div>
+
+<div class="title">
+  <h1>Threadline — System Architecture</h1>
+  <p>One pure scoring engine behind every Atlassian surface · Forge app, production deployment</p>
+</div>
+<div class="brand">
+  <div class="b1">CODEGEIST 2026</div>
+  <div class="b2">APPS FOR SPECIALIZED INDUSTRIES</div>
+</div>
+
+<div class="colhead" style="left:36px; top:122px;">EVIDENCE SOURCES</div>
+<div class="colhead" style="left:1152px; top:122px;">WHAT THE TEAM GETS</div>
+
+<!-- LEFT: sources -->
+<div class="card" data-step="1" style="left:36px; top:150px; width:252px; height:88px;">
+  <div class="t">Jira issues &amp; comments</div>
+  <div class="s">Requirement, implementation, owners, links</div>
+</div>
+<div class="card" data-step="1" style="left:36px; top:250px; width:252px; height:88px;">
+  <div class="t">Confluence decisions &amp; specs</div>
+  <div class="s">Decision of record, rationale, SRS</div>
+</div>
+<div class="card" data-step="1" style="left:36px; top:350px; width:252px; height:88px;">
+  <div class="t">CI / validation evidence</div>
+  <div class="s">Tests, builds, validation reports</div>
+</div>
+<div class="card" data-step="1" style="left:36px; top:450px; width:252px; height:88px;">
+  <div class="t">Teamwork Graph context</div>
+  <div class="s">Goals, pages, people, external docs</div>
+</div>
+<div class="card" data-step="1" style="left:36px; top:550px; width:252px; height:88px;">
+  <div class="t">Approvals &amp; people</div>
+  <div class="s">Named approver, active status</div>
+</div>
+
+<!-- CENTER: app -->
+<div class="appbox" data-step="2,3,4,6">
+  <div class="head">
+    <div class="h">Threadline Forge app <span>· single install, all surfaces</span></div>
+    <div class="pill">PRODUCTION</div>
+  </div>
+
+  <div class="bandlabel" style="top:70px;">SURFACES</div>
+  <div class="card blue" data-step="2,6" style="left:24px; top:88px; width:356px; height:76px;">
+    <div class="t">Jira Custom UI</div>
+    <div class="s">Issue panel · Project Evidence Board (one bundle)</div>
+  </div>
+  <div class="card blue" data-step="2" style="left:400px; top:88px; width:356px; height:76px;">
+    <div class="t">Rovo agent — Threadline Auditor</div>
+    <div class="s">2 skills · 10 actions · “why was this built?”</div>
+  </div>
+  <div class="card blue" data-step="2" style="left:24px; top:176px; width:356px; height:76px;">
+    <div class="t">Atlassian MCP server</div>
+    <div class="s">10 tools for Rovo Studio &amp; any MCP client</div>
+  </div>
+  <div class="card blue" data-step="2" style="left:400px; top:176px; width:356px; height:76px;">
+    <div class="t">Automation</div>
+    <div class="s">Scheduled drift scan · webtrigger evidence ingest</div>
+  </div>
+
+  <div class="bandlabel" style="top:276px;">BACKEND</div>
+  <div class="card" data-step="3,6" style="left:24px; top:292px; width:356px; height:76px;">
+    <div class="t">Resolver + Forge functions</div>
+    <div class="s">14 handlers · auth, validation, orchestration</div>
+  </div>
+  <div class="card" data-step="3,4,6" style="left:400px; top:292px; width:356px; height:76px; border-color:#5E7BFF; background:#15233F;">
+    <div class="t">Pure scoring engine — Context Confidence</div>
+    <div class="s">Six links · five standards · penalties · drift rules</div>
+  </div>
+
+  <div class="bandlabel" style="top:392px;">DATA &amp; PLATFORM</div>
+  <div class="card teal" data-step="4,6" style="left:24px; top:410px; width:232px; height:92px;">
+    <div class="t">Forge KVS</div>
+    <div class="s">Decisions · evidence · approvals · drift events</div>
+  </div>
+  <div class="card teal" data-step="4" style="left:272px; top:410px; width:232px; height:92px;">
+    <div class="t">Jira REST adapter</div>
+    <div class="s">asUser() scoped · the reliable core path</div>
+  </div>
+  <div class="card teal" data-step="4" style="left:520px; top:410px; width:232px; height:92px;">
+    <div class="t">Teamwork Graph</div>
+    <div class="s">read scopes + graph:connector ingest</div>
+  </div>
+
+  <div class="rel" data-step="3,4">
+    <div class="h">RELIABILITY BY DESIGN</div>
+    <ul>
+      <li>Teamwork Graph is enrichment — Jira REST + KVS always work</li>
+      <li>Every number is explainable — pure, unit-tested engine</li>
+      <li>Runs on any site — even without graph allowlisting</li>
+      <li>Human-in-the-loop — source, decision maker, rationale</li>
+    </ul>
+  </div>
+</div>
+
+<!-- RIGHT: outputs -->
+<div class="card" data-step="5" style="left:1152px; top:150px; width:252px; height:80px;">
+  <div class="t">Context Confidence score</div>
+  <div class="s">0–100 ring + six-link chain</div>
+</div>
+<div class="card" data-step="5" style="left:1152px; top:242px; width:252px; height:80px;">
+  <div class="t">Priority gaps &amp; fixes</div>
+  <div class="s">Severity, owner, remediation step</div>
+</div>
+<div class="card" data-step="5" style="left:1152px; top:334px; width:252px; height:80px;">
+  <div class="t">Traceability matrix</div>
+  <div class="s">One-click CSV export</div>
+</div>
+<div class="card" data-step="5" style="left:1152px; top:426px; width:252px; height:80px;">
+  <div class="t">Audit pack</div>
+  <div class="s">Timestamped JSON + disclaimer</div>
+</div>
+<div class="card" data-step="5" style="left:1152px; top:518px; width:252px; height:80px;">
+  <div class="t">Drift timeline</div>
+  <div class="s">Stale context, in order</div>
+</div>
+<div class="card" data-step="5" style="left:1152px; top:610px; width:252px; height:80px;">
+  <div class="t">Rovo + MCP answers</div>
+  <div class="s">“Why was this built? Is it audit-ready?”</div>
+</div>
+
+<!-- ARROWS -->
+<svg class="arrows" viewBox="0 0 1440 920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#3A4E74"/></marker>
+    <marker id="ahb" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5E7BFF"/></marker>
+    <marker id="aha" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#F5C451"/></marker>
+  </defs>
+
+  <!-- sources -> app -->
+  <g class="arrow flow" data-step="1"><path d="M288 194 H316" marker-end="url(#ah)"/></g>
+  <g class="arrow flow" data-step="1"><path d="M288 294 H316" marker-end="url(#ah)"/></g>
+  <g class="arrow flow" data-step="1"><path d="M288 394 H316" marker-end="url(#ah)"/></g>
+  <g class="arrow flow" data-step="1"><path d="M288 494 H316" marker-end="url(#ah)"/></g>
+  <g class="arrow flow" data-step="1"><path d="M288 594 H316" marker-end="url(#ah)"/></g>
+
+  <!-- surfaces -> backend -->
+  <g class="arrow" data-step="3"><path d="M500 364 V400" marker-end="url(#ah)"/></g>
+  <g class="arrow" data-step="3"><path d="M560 364 V400" marker-end="url(#ah)"/></g>
+  <g class="arrow" data-step="3"><path d="M860 364 V400" marker-end="url(#ah)"/></g>
+  <g class="arrow" data-step="3"><path d="M920 364 V400" marker-end="url(#ah)"/></g>
+
+  <!-- backend -> data (read path) -->
+  <g class="arrow" data-step="4"><path d="M610 480 L690 518" marker-end="url(#ah)"/></g>
+  <g class="arrow" data-step="4"><path d="M990 480 V518" marker-end="url(#ah)"/></g>
+  <g class="arrow" data-step="4"><path d="M780 522 C780 500 830 500 830 484" marker-end="url(#ah)"/></g>
+  <g class="arrow" data-step="4"><path d="M1040 522 V484" marker-end="url(#ah)"/></g>
+
+  <!-- write path (amber): record -> resolver -> KVS -> rescore -->
+  <g class="arrow amber flow" data-step="6"><path d="M440 364 V400" marker-end="url(#aha)"/></g>
+  <g class="arrow amber flow" data-step="6"><path d="M500 480 V518" marker-end="url(#aha)"/></g>
+  <g class="arrow amber flow" data-step="6"><path d="M540 522 C540 498 740 506 740 484" marker-end="url(#aha)"/></g>
+
+  <!-- app -> outputs -->
+  <g class="arrow flow" data-step="5"><path d="M1120 190 H1148" marker-end="url(#ah)"/></g>
+  <g class="arrow flow" data-step="5"><path d="M1120 282 H1148" marker-end="url(#ah)"/></g>
+  <g class="arrow flow" data-step="5"><path d="M1120 374 H1148" marker-end="url(#ah)"/></g>
+  <g class="arrow flow" data-step="5"><path d="M1120 466 H1148" marker-end="url(#ah)"/></g>
+  <g class="arrow flow" data-step="5"><path d="M1120 558 H1148" marker-end="url(#ah)"/></g>
+  <g class="arrow flow" data-step="5"><path d="M1120 650 H1148" marker-end="url(#ah)"/></g>
+</svg>
+
+<div class="caption" id="cap"><b>1 / 6</b><span>Evidence is read from Jira, Confluence, CI, approvals and Teamwork Graph</span></div>
+<div class="foot">
+  <span>Threadline assembles evidence from linked sources. It does not certify compliance or provide a regulated electronic signature.</span>
+  <span>Atlassian Forge · Jira · Rovo · Atlassian MCP · Teamwork Graph</span>
+</div>
+
+<script>
+  const steps = [
+    ['1 / 6', 'Evidence is read from Jira, Confluence, CI, approvals and Teamwork Graph'],
+    ['2 / 6', 'Every surface — issue panel, Evidence Board, Rovo agent, MCP server — runs on one app'],
+    ['3 / 6', 'The resolver calls the pure scoring engine: six links, five standards, penalties'],
+    ['4 / 6', 'The engine reads Jira REST, the Forge KVS registry and Teamwork Graph (enrichment)'],
+    ['5 / 6', 'Explainable results reach the team: score, gaps, matrix, audit pack, drift timeline'],
+    ['6 / 6', 'Record a decision → KVS → graph ingestion → the score recomputes live'],
+  ];
+  const params = new URLSearchParams(location.search);
+  if (params.get('anim') === '1') {
+    document.body.classList.add('anim');
+    const cap = document.getElementById('cap');
+    let i = 0;
+    function paint() {
+      document.querySelectorAll('[data-step]').forEach((el) => {
+        const list = el.getAttribute('data-step').split(',');
+        el.classList.toggle('on', list.includes(String(i + 1)));
+      });
+      cap.innerHTML = '<b>' + steps[i][0] + '</b><span>' + steps[i][1] + '</span>';
+    }
+    paint();
+    window.__step = (n) => { i = n % steps.length; paint(); };
+    window.__start = () => { i = 0; paint(); setInterval(() => { i = (i + 1) % steps.length; paint(); }, 1700); };
+    if (params.get('step')) { window.__step(Number(params.get('step'))); }
+  }
+</script>
+</body>
+</html>

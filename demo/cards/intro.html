@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0B1220; }
+  body {
+    font-family: 'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #F8FAFC;
+    position: relative;
+  }
+  .bg { position: absolute; inset: 0; overflow: hidden; }
+  .glow { position: absolute; border-radius: 50%; filter: blur(120px); opacity: .55; }
+  .g1 { width: 900px; height: 900px; left: -180px; top: -260px; background: radial-gradient(circle, #5E7BFF 0%, rgba(94,123,255,0) 68%); animation: drift1 9s ease-in-out infinite alternate; }
+  .g2 { width: 820px; height: 820px; right: -160px; bottom: -240px; background: radial-gradient(circle, #12B8A6 0%, rgba(18,184,166,0) 68%); animation: drift2 11s ease-in-out infinite alternate; }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 25%, transparent 78%);
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 25%, transparent 78%);
+  }
+  @keyframes drift1 { from { transform: translate(0,0) scale(1); } to { transform: translate(70px, 50px) scale(1.08); } }
+  @keyframes drift2 { from { transform: translate(0,0) scale(1); } to { transform: translate(-60px, -40px) scale(1.06); } }
+
+  .stage {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding-bottom: 26px;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(26px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes markIn { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: scale(1); } }
+
+  .markwrap { position: relative; width: 196px; height: 196px; margin-bottom: 34px; animation: markIn .95s cubic-bezier(.2,.7,.2,1) .15s both; }
+  .markwrap::before {
+    content: ''; position: absolute; inset: -46px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(94,123,255,.45) 0%, rgba(94,123,255,0) 68%);
+    filter: blur(18px);
+  }
+  .markwrap svg { position: relative; width: 196px; height: 196px; display: block; filter: drop-shadow(0 24px 50px rgba(0,0,0,.55)); }
+
+  h1 { font-size: 152px; font-weight: 700; letter-spacing: -4px; line-height: 1; color: #F8FAFC; animation: rise .85s cubic-bezier(.2,.7,.2,1) .42s both; }
+  .sub { margin-top: 22px; font-size: 26px; font-weight: 600; letter-spacing: 12px; color: #94A3B8; padding-left: 12px; animation: rise .8s cubic-bezier(.2,.7,.2,1) .68s both; }
+  .rule { width: 480px; height: 2px; margin: 40px 0 34px; background: linear-gradient(90deg, rgba(94,123,255,0), #5E7BFF 22%, #12B8A6 78%, rgba(18,184,166,0)); transform-origin: center; animation: grow 1s cubic-bezier(.2,.7,.2,1) .9s both; }
+  .pitch { font-size: 35px; font-weight: 500; color: #CBD5E1; letter-spacing: .2px; animation: rise .9s cubic-bezier(.2,.7,.2,1) 1.08s both; }
+  .pitch b { color: #F5C451; font-weight: 600; }
+
+  .foot { position: absolute; left: 0; right: 0; bottom: 64px; display: flex; align-items: center; justify-content: center; gap: 18px; animation: fade 1s ease 1.55s both; }
+  .pill { font-size: 17px; font-weight: 700; letter-spacing: 2.4px; color: #0B1220; background: #F5C451; padding: 9px 18px; border-radius: 999px; }
+  .foot span { font-size: 19px; color: #64748B; letter-spacing: .6px; }
+</style>
+</head>
+<body>
+  <div class="bg">
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="grid"></div>
+  </div>
+  <div class="stage">
+    <div class="markwrap">
+      <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-label="Threadline mark">
+        <defs>
+          <linearGradient id="it" x1="120" y1="176" x2="380" y2="256" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5E7BFF"/><stop offset="1" stop-color="#8E7CFF"/></linearGradient>
+          <linearGradient id="ib" x1="120" y1="336" x2="380" y2="256" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#12B8A6"/><stop offset="1" stop-color="#3FD9C4"/></linearGradient>
+        </defs>
+        <rect x="0" y="0" width="512" height="512" rx="116" fill="#0B1220"/>
+        <rect x="10" y="10" width="492" height="492" rx="108" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="2"/>
+        <path d="M120 176 H196 C250 176 258 256 312 256 H356" fill="none" stroke="url(#it)" stroke-width="24" stroke-linecap="round"/>
+        <path d="M120 336 H196 C250 336 258 256 312 256 H356" fill="none" stroke="url(#ib)" stroke-width="24" stroke-linecap="round"/>
+        <circle cx="120" cy="176" r="17" fill="#5E7BFF"/><circle cx="120" cy="336" r="17" fill="#12B8A6"/>
+        <circle cx="206" cy="176" r="9" fill="#A9B8FF"/><circle cx="206" cy="336" r="9" fill="#7FE6D8"/>
+        <circle cx="386" cy="256" r="32" fill="#F5C451"/>
+        <path d="M373 257 l9 9 l18 -20" fill="none" stroke="#0B1220" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1>Threadline</h1>
+    <div class="sub">CONTEXT OF RECORD</div>
+    <div class="rule"></div>
+    <div class="pitch"><b>Context Confidence</b> is to traceability what test coverage is to code.</div>
+  </div>
+  <div class="foot">
+    <div class="pill">CODEGEIST 2026</div>
+    <span>Apps for Specialized Industries</span>
+  </div>
+</body>
+</html>
