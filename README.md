@@ -29,10 +29,47 @@
 
 ---
 
+## 🚀 For judges — install & test Threadline
+
+<p align="center">
+  <a href="https://developer.atlassian.com/console/install/acfd8a42-75f6-412f-b948-7f95d9d06363?signature=AYABeBizQE%2Bcaw2O6dDJuB7RUKwAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBnMRRt1L5QTd7VR04DTM9XgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDE79tCcJSc3zVdrlagIBEIA7MITNc%2BO97RkfAUaKgD6e%2BPNaop0phXm6Py2tJGA7FUels4b046%2BRJHBsWkfFI9VXndZPzIKlNkvXIyMAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHTr%2FoYaDve%2F2ZO7xjVs18WAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM3g25alJT45U2B8uuAgEQgDvc%2FeqzQn2d1pFnqMiscR%2BqiFKHG9mdw4mmjwVDy1A5FEXZVTNNWjDclbqGOwjux3IdWVynbPdOr9vbYQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAZjEiuEpvN3KnHMAkj7ciXAAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwSx3SFKaKVflLKQV4CARCAO3DXu11ynTOXg%2FUft2%2BYRxSa5%2BObshSsMC7%2BRBJWCy9GLH4bTs%2F9vgWDmRvMqTs01kW0pxDQV%2Bu%2Buqe9AgAAAAAMAAAQAAAAAAAAAAAAAAAAADbe7jsRvGj%2BxWTP%2FkHopz3%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADK8ojY688JOdljt%2BpJz%2BcgYUWvnaeyHQkLJif3OQvlbIMLxjVWhAZgvB0Q%2FCQ3HcRGgUl3Fxt6h20K3OvHEFDn6Kh0%3D&product=jira"><img src="https://img.shields.io/badge/%F0%9F%91%89%20INSTALL%20THREADLINE-Open%20installation%20link-F5C451?style=for-the-badge&labelColor=0B1220" alt="Install Threadline — open the installation link" /></a>
+</p>
+
+> **Step 1 — Install.** Open the installation link above (or the raw link below) while signed in as a **site administrator** on your Atlassian Cloud site, pick the site and approve the requested scopes. Threadline installs into **Jira** (production).
+
+<details>
+<summary><b>🔗 Copy the raw installation link</b></summary>
+
+```
+https://developer.atlassian.com/console/install/acfd8a42-75f6-412f-b948-7f95d9d06363?signature=AYABeBizQE%2Bcaw2O6dDJuB7RUKwAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBnMRRt1L5QTd7VR04DTM9XgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDE79tCcJSc3zVdrlagIBEIA7MITNc%2BO97RkfAUaKgD6e%2BPNaop0phXm6Py2tJGA7FUels4b046%2BRJHBsWkfFI9VXndZPzIKlNkvXIyMAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHTr%2FoYaDve%2F2ZO7xjVs18WAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM3g25alJT45U2B8uuAgEQgDvc%2FeqzQn2d1pFnqMiscR%2BqiFKHG9mdw4mmjwVDy1A5FEXZVTNNWjDclbqGOwjux3IdWVynbPdOr9vbYQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAZjEiuEpvN3KnHMAkj7ciXAAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwSx3SFKaKVflLKQV4CARCAO3DXu11ynTOXg%2FUft2%2BYRxSa5%2BObshSsMC7%2BRBJWCy9GLH4bTs%2F9vgWDmRvMqTs01kW0pxDQV%2Bu%2Buqe9AgAAAAAMAAAQAAAAAAAAAAAAAAAAADbe7jsRvGj%2BxWTP%2FkHopz3%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADK8ojY688JOdljt%2BpJz%2BcgYUWvnaeyHQkLJif3OQvlbIMLxjVWhAZgvB0Q%2FCQ3HcRGgUl3Fxt6h20K3OvHEFDn6Kh0%3D&product=jira
+```
+
+</details>
+
+### How to test the app (2 minutes)
+
+| # | Where | What to do | What you should see |
+|---|---|---|---|
+| 1 | **Jira issue** | Open any Jira issue → click **Threadline – Context of Record** in the issue view (the app launcher above *Activity*) | The panel scores the work item live: **Context Confidence 0–100**, grade A–D, blocking gaps and the six-link chain |
+| 2 | **Issue panel** | Click **Record decision of record** → enter a source URL, decision maker and rationale → **Save** | The score updates immediately (in our live test **0 → 14 / 100**), gaps drop, and the value **survives a full page reload** (stored in Forge KVS) |
+| 3 | **Project page** | Open the project → **Threadline** in the project sidebar | The **Evidence Board**: every work item with score and grade, live stats, plus **Traceability** (CSV), **Drift timeline**, **Audit pack** (JSON), **Diagnostics** and **Agent** tabs |
+| 4 | **Drift scan** | On the Evidence Board click **Run drift scan** | Fresh drift events are computed for the project and shown in the Drift timeline |
+| 5 | **Rovo agent** *(optional)* | Atlassian Administration → Rovo → enable **Threadline Auditor**; ask *“Why was this built, and is it audit-ready?”* | The agent answers with decision history, superseded decisions and exact gaps |
+| 6 | **MCP** *(optional)* | Enable the **Threadline Context** MCP server, then connect any MCP client to `https://mcp.atlassian.com/forge/acfd8a42-75f6-412f-b948-7f95d9d06363` | The same 10 Threadline tools are available to any MCP-aware client |
+
+**No data is required.** On an empty site Threadline automatically shows the labelled fictional **Aurora Infusion Pump** demo dataset, so every screen is populated from the first minute. On our live demo site (`one-atlas-t3o3e.atlassian.net`) it runs on **real Jira issues**.
+
+**App ID:** `ari:cloud:ecosystem::app/acfd8a42-75f6-412f-b948-7f95d9d06363` · **App version:** production (Forge) · **Where to install:** Jira
+
+> **Note from live testing:** the issue-panel launcher was surfaced on the Jira Service Management request view; on Jira Software / business project issue views the new issue view did not render the launcher in our test. The **Threadline project page**, the **Rovo agent** and the **MCP server** work across projects. Details in [`docs/LIVE_TEST.md`](docs/LIVE_TEST.md).
+
+---
+
 ## 📖 Table of contents
 
 | | |
 |---|---|
+| [**Install & test (for judges)**](#-for-judges--install--test-threadline) | **Installation link + 2-minute test script** |
 | [The problem](#-the-problem) | Why regulated teams lose weeks reconstructing context |
 | [The solution](#-the-solution--context-confidence) | Context Confidence score, six links, drift |
 | [Features](#-features) | Everything the app does, surface by surface |
@@ -231,18 +268,11 @@ The **amber path** in the animation is the human-in-the-loop write: *record deci
 
 ---
 
-## 🚀 Quick start
+## 🛠 Quick start
 
 ### For judges (installed app)
 
-1. Open the **installation link** from the Devpost submission and install Threadline as a site admin.
-2. Open any Jira issue → **Threadline – Context of Record** panel.
-3. Open the project → **Threadline** page for the Evidence Board.
-4. *(Optional)* Enable the **Threadline Auditor** Rovo agent and the **Threadline Context MCP** server in Atlassian Administration.
-
-No data is required: on an empty site Threadline shows the labelled fictional **Aurora Infusion Pump** dataset; the live demo site uses real Jira issues.
-
-> **Note from live testing:** the issue-panel launcher was surfaced on the Jira Service Management request view; on Jira Software / business project issue views the new issue view did not render the launcher in our test. The **Threadline project page**, Rovo agent and MCP server work across projects. Details in [`docs/LIVE_TEST.md`](docs/LIVE_TEST.md).
+See [**For judges — install & test Threadline**](#-for-judges--install--test-threadline) at the top of this README for the **installation link** and the **2-minute test script**.
 
 ### Local development
 
