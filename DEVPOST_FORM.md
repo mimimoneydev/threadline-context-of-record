@@ -45,6 +45,12 @@ https://developer.atlassian.com/console/install/acfd8a42-75f6-412f-b948-7f95d9d0
 https://github.com/mimimoneydev/threadline-context-of-record
 ```
 
+## App ID (Developer Console)
+
+ari:cloud:ecosystem::app/acfd8a42-75f6-412f-b948-7f95d9d06363
+
+I found it in Developer Console → my apps → Threadline → Overview (it's also at the top of `manifest.yml` and in Connected apps after install). This is the app behind the installation link above, so it's the one judges should use. The Marketplace listing I submitted for the bonus uses a separate unlicensed copy (`304d6175-9295-45f7-9516-26085986f2e2`) — I kept that one separate so the judges' install link stays license-free.
+
 ## Public YouTube video
 
 `<paste the public youtu.be URL after uploading demo/threadline-live-demo.mp4>`
