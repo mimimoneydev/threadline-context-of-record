@@ -118,11 +118,14 @@ On the platform side I'd like multi-app compatibility for Jira and Confluence, p
 
 ## How it meets the main technology requirement
 
-Threadline is a **Forge app** that integrates the Atlassian platform across **Jira**
-(Custom UI modules + REST), **Rovo** (agent, skills, actions, MCP), **Teamwork
-Graph** (read scopes for consumption + `graph:connector` / `graph.setObjects` for
-ingestion) and **Forge** (functions, webtrigger, scheduledTrigger, KVS). Every
-required module is declared in `manifest.yml` and implemented in `src/index.js`.
+Threadline is a Forge app end to end. There's no separate web host or outside backend — everything is declared in the manifest and runs as Forge functions with one Custom UI bundle. On top of that I used three Atlassian capabilities: Jira, Rovo and Teamwork Graph.
+
+- **Forge** is the foundation. I used Forge functions (14 handlers plus the Custom UI resolver) for the backend, Custom UI for the two screens, Forge KVS with the `storage:app` scope to keep decisions of record, evidence and approvals, a webtrigger so CI can push verification evidence, and a scheduled trigger for the drift scan.
+- **Jira** is the main product integration. Two modules render the app — `jira:issuePanel` on the work item and `jira:projectPage` for the Evidence Board. The backend reads issues, comments, links and project data through the Jira REST API using `asUser()`, with `read:jira-work`, `write:jira-work` and `read:jira-user` scopes. That's the dependable path: if nothing else is available, the score still works from Jira plus KVS.
+- **Rovo** makes the context conversational. I wired a `rovo:agent` (Threadline Auditor), two `rovo:skill` playbooks, ten `rovo:action` modules and a `rovo:mcp` server. The agent and the MCP tools call the same ten actions the UI uses, so every answer comes from the same scoring engine.
+- **Teamwork Graph** I used in both directions. I read connected context out of it — issues, comments, Confluence decision pages, people, goals and external build or deployment nodes — through `api.asUser().requestTeamworkGraph()` with per-type `read:graph:*` scopes. Then I wrote verification evidence back in with a `graph:connector` and `graph.setObjects()`. The graph is enrichment only: if it's unavailable or not allowlisted on a site, the app scores from Jira REST and KVS and the UI says which sources were actually used.
+
+I ran the live demo on a Jira Service Management project too, so the app was exercised there, but the real integration is through the Jira modules above. I didn't add separate Confluence, Bitbucket or JSM modules — I'd rather go deep on Forge, Jira, Rovo and Teamwork Graph than shallow on all of them. That meets the main technology requirement: the project is built on Forge and integrates with Jira, Rovo and Teamwork Graph.
 
 ## Testing instructions or credentials the judges need
 
