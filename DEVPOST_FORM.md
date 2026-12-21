@@ -27,10 +27,9 @@ I could have entered it as an app for software teams, since it lives in Jira and
 
 ## Bonus prizes to select
 
-- Best Agents — Rovo/Assignable agents
-- Best app with Atlassian MCP
-- Best apps with Teamwork Graph integration
-- **Best Marketplace published app** — submitted for listing
+**Best Marketplace published app** — one selection.
+
+I'm going with Best Marketplace published app because it's the one I can actually show proof for: the listing is submitted and Atlassian's review ticket is ECOHELP-200834. The other three bonuses are real strengths of Threadline — the Rovo agent, the MCP server and the Teamwork Graph integration — but those categories will draw a lot of entries, and plenty of them will sit right on the challenge theme. This bonus asks for one concrete thing, and I've done it. It suits the project too: a tool for regulated engineering teams is more credible if it can be installed from the Marketplace instead of only through a private link. The judges' install link is still a separate, unlicensed copy, so nothing about the demo depends on the review finishing.
 
 (One submission can win at most one category prize + one bonus prize.)
 
