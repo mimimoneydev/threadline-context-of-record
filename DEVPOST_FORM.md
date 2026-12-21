@@ -15,6 +15,8 @@ Threadline — Context of Record
 
 Apps for Specialized Industries
 
+I'm submitting into **Apps for Specialized Industries**. Threadline is built for people working under ISO 13485, IEC 62304, ISO 26262 and 21 CFR Part 11 — medical device, automotive, aerospace, pharma and finance teams who need to know why a change was made and whether its evidence still holds up. It turns that industry-specific knowledge into a Context Confidence score and an audit trail inside Jira, which is exactly the kind of expert workflow this category is for.
+
 ## Bonus prizes to select
 
 - Best Agents — Rovo/Assignable agents
