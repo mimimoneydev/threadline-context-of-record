@@ -17,6 +17,14 @@ Apps for Specialized Industries
 
 I'm submitting into **Apps for Specialized Industries**. Threadline is built for people working under ISO 13485, IEC 62304, ISO 26262 and 21 CFR Part 11 — medical device, automotive, aerospace, pharma and finance teams who need to know why a change was made and whether its evidence still holds up. It turns that industry-specific knowledge into a Context Confidence score and an audit trail inside Jira, which is exactly the kind of expert workflow this category is for.
 
+## Why this track (Apps for Specialized Industries)
+
+I chose Apps for Specialized Industries because Threadline is for a specific kind of expert, not for everyone in Jira. The people I kept thinking about while building it work under ISO 13485, IEC 62304, ISO 26262 or 21 CFR Part 11 — medical device software, automotive safety, pharma, finance. Their problem isn't "I need another dashboard." It's "I need to prove why this change was made, and that the evidence still holds up when someone audits me."
+
+That problem needs domain rules. A generic "issue updated" status won't tell you if a decision of record was superseded, if an approver left the team, or if verification evidence went stale. I built those rules into the scoring engine with five standards profiles, and the app grades six links — requirement, decision, implementation, verification, risk and approval — instead of treating every Jira issue the same.
+
+I could have entered it as an app for software teams, since it lives in Jira and reads CI evidence. But what makes it useful is the regulatory context: blocking readiness on a stale decision, or handing an auditor the thread from requirement to approval in two minutes. That's expert knowledge turned into a product, which is what this track is for.
+
 ## Bonus prizes to select
 
 - Best Agents — Rovo/Assignable agents
