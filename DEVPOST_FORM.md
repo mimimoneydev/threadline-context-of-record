@@ -58,129 +58,57 @@ rovo:action), Atlassian MCP (rovo:mcp), Teamwork Graph (graph API + graph:connec
 
 ## Inspiration
 
-We kept watching the same thing happen: a senior engineer would disappear for two
-days before a design review, frantically reconstructing *why* a change had been
-made months earlier. The answer was never in one place — a Jira issue here, a
-Confluence decision page there, a CI run somewhere else, and a person who had since
-moved teams. In regulated industries — medical devices, automotive, aerospace,
-pharma, finance — that scramble isn't just annoying; it's an audit risk. Stale or
-silently superseded decisions slip through, and nobody notices until a reviewer
-does.
+I kept running into the same scene, especially around regulated engineering work. Someone senior would go quiet for a day or two before a design review, then come back with a hastily put-together explanation of why a change had been made months ago. The decision sat in a Confluence page, the verification in a CI run, the approval in some Jira comment, and sometimes the person who made the call had already moved teams. That scramble isn't just annoying in an audit. It's exactly what a reviewer picks up.
 
-When we read the Codegeist theme — *"Build with context. Ship with confidence."* —
-it clicked. Atlassian already holds all the context, but it's scattered. What teams
-lack is a single, always-current "context of record" that says: here is the thread
-from requirement to approval, here is how strong it is, and here is exactly where
-it broke. We built Threadline to be that artifact.
+When I read the Codegeist theme, "Build with context. Ship with confidence," I thought about how much of that context Atlassian already holds. It's just scattered across products and projects. I wanted one place that says: here's the thread from requirement to approval, here's how strong it actually is, and here's the exact link that broke. Threadline is my attempt at that artifact.
 
 ## What it does
 
-Threadline reconstructs the *why* behind any Jira work item and scores it with an
-explainable **Context Confidence Score (0–100)**. It traces six links — Requirement
-→ Decision of record → Implementation → Verification → Risk & impact → Approval —
-grades each one `verified | weak | stale | missing`, and weights them against the
-relevant standard (ISO 13485, IEC 62304, ISO 26262, 21 CFR Part 11, or a generic
-profile).
+Threadline scores any Jira work item from 0 to 100 and explains the number. It follows six links: requirement, decision of record, implementation, verification, risk and impact, and approval. Each one is graded verified, weak, stale or missing, then weighted against whichever standard I pick — ISO 13485, IEC 62304, ISO 26262, 21 CFR Part 11, or a generic profile.
 
-Crucially, a high score isn't the same as audit-ready: any stale evidence, or any
-missing decision, verification or approval link, blocks readiness even at grade A.
-A nightly drift scan catches context that went stale overnight, so teams see
-problems before an auditor does.
+One thing I was careful about: a decent score isn't the same as audit-ready. If a decision is stale or an approver is no longer active, readiness is blocked even at grade A. I added a scheduled drift scan so context that goes stale overnight shows up before an auditor does.
 
-The output is a real product surface: a confidence ring, the six-link chain,
-prioritized gaps with owners, a downloadable traceability matrix, a drift timeline,
-and one-click audit packs. A **Rovo agent** ("Threadline Auditor") answers "why did
-we build this?" conversationally, an **Atlassian MCP server** exposes the same ten
-tools to any MCP client, and the app both reads from and writes evidence into
-**Teamwork Graph**. On a fresh site it demos against a clearly-labelled fictional
-"Aurora Infusion Pump" dataset.
+In the app you get a confidence ring on the issue, the six-link chain, gaps ranked with suggested fixes, a project Evidence Board, a CSV traceability matrix, a drift timeline and a timestamped JSON audit pack. There's also a Rovo agent I call Threadline Auditor, and an MCP server exposing the same ten tools. On a fresh site the app falls back to a clearly labelled fictional dataset, so it isn't just sitting there empty.
 
 ## How we built it
 
-It's a Forge app end to end. We put the entire scoring engine in a pure,
-deterministic module (`scoring.js`) with zero Atlassian calls, so every number is
-unit-testable and the same engine drives production, the agent and the offline
-demo. Around it we built adapters: Jira REST as the reliable core, a Forge KVS
-registry for decisions/evidence/approvals, and a Teamwork Graph layer that enriches
-but never blocks.
+It's a Forge app end to end. I put the scoring engine in a pure module called `scoring.js` with no Atlassian calls at all. That made it easy to test, and it means the same engine drives production, the offline demo, the agent and the MCP tools. Around it I wrote adapters: Jira REST for the reliable path, Forge KVS for decisions and evidence, and a Teamwork Graph layer that adds context when it's there.
 
-The UI is one Custom UI bundle rendered in two places — the Jira issue panel and a
-project Evidence Board — with a calm, audit-grade visual language. We wired a
-`rovo:agent` with a hand-written system prompt, two reusable `rovo:skill` playbooks
-and ten `action` modules; the same actions are exposed through `rovo:mcp`. A
-webtrigger ingests verification evidence (via `graph.setObjects` into Teamwork
-Graph), and a scheduled trigger runs the nightly drift scan.
+The UI is one Custom UI bundle rendered in two places, the issue panel and the project page. I wired up `rovo:agent`, two `rovo:skill` playbooks, ten `action` modules, and the same ten through `rovo:mcp`. A webtrigger lets CI push verification evidence in, and a scheduled trigger runs the drift scan.
 
-We finished with a deterministic demo dataset, an in-app agent transcript, 21
-passing tests and a 29-point submission-readiness check.
+I finished with 21 passing tests and a 29-point submission check. I also recorded the demo against a real Jira site rather than a mock-up. I wanted the judges to see the actual thing working, including a page reload to prove the data stuck.
 
 ## Challenges we ran into
 
-The biggest was **Teamwork Graph being in Preview and allowlist-gated** — it might
-work on our site and silently return nothing on a judge's. We solved it by treating
-the graph strictly as enrichment: if it's unavailable, Threadline still scores
-completely and correctly from Jira REST + KVS, and the UI shows which sources were
-actually used. That directly protects the "must run consistently and function as
-depicted" rule.
+Teamwork Graph was the first headache. It's in Preview and may need allowlisting on a judge's site, so I couldn't gamble the demo on it. I made it enrichment only: when it isn't available the app still scores from Jira REST and KVS, and the UI says which sources were actually used.
 
-Other real hurdles: the Rovo action contract was ambiguously documented (module
-naming and payload shape differed between docs and tutorials), so we verified the
-actual handler signature before committing. External MCP exposure is off by default
-and needs an admin toggle, which we documented. The installation link must be
-license-free, but the Marketplace bonus wants a published listing — those conflict,
-so we designed for two app copies. We also spent real time **calibrating the
-score**: early on, nothing was audit-ready and the numbers felt meaningless, so we
-reworked the blocking rules until the demo showed a believable spread. Finally, the
-webtrigger has no built-in auth, so we added a shared-secret check.
+The docs didn't always match the platform. One Rovo action description was 303 characters and the Forge schema allows 255, which would have broken the deploy; I only caught it by validating the manifest. The first webtrigger smoke test failed because I'd missed the `storage:app` scope. Later the live drift scan button called `runDriftScan` while the resolver defined `runScan`, so it threw when I clicked it during the recording. I fixed it and redeployed. The Forge runtime download also kept timing out through the proxy here, so I ended up pointing the CLI at a local copy.
+
+I spent real time tuning the score as well. Early on everything came out not audit-ready and the numbers didn't tell a useful story. I reworked the blocking rules until the demo showed a believable spread. I also re-recorded the demo narration a couple of times because the first voice didn't fit the rest of the project.
 
 ## Accomplishments that we're proud of
 
-We're proud that this is a product, not a prototype — it has a coherent visual
-system, two Jira surfaces, a conversational agent, an MCP server and graph
-ingestion, all backed by the same explainable engine. The **graceful-degradation
-architecture** is something we're especially happy with: it let us use an exciting
-Preview API without gambling the demo on it.
+I'm proud it behaves like a product rather than a hack. There's a visual system, two Jira surfaces, an agent, an MCP server and graph ingestion, all running off the same scoring engine. The graceful degradation is the part I'm happiest with. I got to use an exciting Preview API without betting the demo on it.
 
-We're also proud of the scoring model itself. Separating "confidence score" from
-"audit readiness" was a genuine design insight — it stops a pretty number from
-being mistaken for a sign-off. Getting the agent, skills, MCP tools and Custom UI
-all speaking the same ten-action vocabulary took real discipline. Hitting 21
-passing tests and 29/29 compliance checks on a codebase this size felt good too.
+I'm also glad I separated the score from audit readiness. It would have been easy to let a shiny 90/100 imply sign-off, and that would have been wrong. Getting the Custom UI, the agent, the skills and the MCP tools to share the same ten-action vocabulary took some discipline. Seeing the score move from 0 to 14 on a real Jira issue, then stay at 14 after a full reload, was a good moment.
+
+I submitted the app to the Marketplace too, which meant a separate unlicensed copy so the judges' install link stays clean. That involved Atlassian's step-up verification and an eight-digit code from an email before the listing console would behave.
 
 ## What we learned
 
-We learned the Forge platform much more deeply than a hello-world app requires —
-the difference between consuming Teamwork Graph and ingesting into it, how Rovo
-agents, skills, actions and MCP fit together, and how Custom UI resolvers actually
-work under the hood. We learned that for a judged hackathon, **reliability is a
-feature**: a gracefully-degrading app that always looks right beats a flashier one
-that sometimes doesn't load.
+I learned Forge well beyond hello-world. I understand the difference between reading from Teamwork Graph and writing into it now, how Rovo agents, skills, actions and MCP fit together, and what a Custom UI resolver actually does under the hood.
 
-We also learned that "context" is a product problem, not a dashboard problem. The
-value wasn't in collecting more data — Atlassian already has it — but in turning
-scattered evidence into one explainable, actionable signal. And we learned to be
-honest about what we don't do: Threadline assembles evidence, it doesn't certify
-compliance.
+I also changed my mind about what "context" means as a product. The value wasn't gathering more data, because Atlassian already has plenty. It was turning scattered evidence into one signal someone can act on. And in a judged hackathon, reliability counts as a feature. A slightly plainer app that always loads beats a clever one that sometimes doesn't.
 
-## What's next for this project (roadmap)
+I'm more careful about claims as well. Threadline assembles evidence. It doesn't certify compliance, and I say that plainly in the app and the README rather than burying it.
 
-1. **Deeper integrations** — read decision records directly from Confluence, link
-   Bitbucket pull requests and build/deploy evidence automatically, and bring in
-   Jira Service Management change requests so the six links fill themselves with
-   less manual entry.
-2. **Smarter, real-time drift** — move from a nightly scan to event-driven
-   webtriggers, so context flips to stale the moment a decision is superseded or an
-   approver leaves the team. Add AI-suggested gap remediation.
-3. **Broader assurance** — more standards profiles (ISO 27001, SOX, GDPR),
-   signed/tamper-evident audit exports, and an org-wide confidence dashboard for
-   quality leaders.
-4. **Go to market** — publish a Marketplace listing (separate unlicensed-for-judges
-   copy), add multi-app compatibility for Jira + Confluence, and ship Slack/Teams
-   digests that surface drift where teams already work.
+## What's next for Threadline — Context of Record
 
-Longer term, we want to make "Context Confidence" a reusable signal other tools can
-consume — so confidence in the *why* becomes as standard in engineering as test
-coverage is today.
+I want the six links to fill themselves. Right now a human still records the decision of record. I'd like to pull decisions from Confluence, verification from Bitbucket pull requests and builds, and change requests from JSM automatically.
+
+Drift should be event-driven too. A nightly scan is fine, but the moment a decision is superseded or an approver leaves, I want that link to flip to stale straight away. After that I'd add more standards profiles — ISO 27001, SOX and GDPR — and signed, tamper-evident audit packs.
+
+On the platform side I'd like multi-app compatibility for Jira and Confluence, plus Slack or Teams digests so drift shows up where teams already work. Longer term, I want Context Confidence to be a signal other tools can consume. Test coverage became normal for code; I think confidence in the why can become normal for engineering decisions.
 
 ## How it meets the main technology requirement
 
@@ -203,6 +131,8 @@ required module is declared in `manifest.yml` and implemented in `src/index.js`.
 
 ## Additional media
 
-- Architecture diagram: `docs/architecture.png`
-- Screenshots: `demo/screenshots/01`–`09`
-- Demo video master: `demo/threadline-demo.mp4` (54 s)
+- Architecture diagram: `docs/architecture.png` (animated: `docs/architecture.gif`)
+- Data flow diagram: `docs/data-flow.png` (animated: `docs/data-flow.gif`)
+- Screenshots: `demo/screenshots/01`–`09`, plus live Jira screenshots in `demo/screenshots/live/`
+- Demo video (primary): `demo/threadline-live-demo.mp4` (1:05, 1080p, narrated + captioned)
+- Thumbnail: `brand/youtube-thumbnail.png` · Logo: `brand/logo-3x2.png`
