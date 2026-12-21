@@ -42,6 +42,12 @@ Submitted for listing on 21 Dec 2026 — **pending Atlassian approval**:
 - App key: `com.threadline.contextofrecord` · version 2.0.0 (build 2000000) · Free ("Commercial - no charge")
 - A separate unlicensed copy was listed so the judges' installation link below remains valid.
 
+## Best Marketplace published app Bonus Prize URL
+
+https://ecosystem.atlassian.net/browse/ECOHELP-200834
+
+That's the Atlassian Marketplace review ticket for my listing, Threadline — Context of Record. The listing itself is at https://marketplace.atlassian.com/apps/3175660883, but it's pending approval, so the ticket is the reliable proof of submission right now.
+
 ## Installation link for judges
 
 ```
