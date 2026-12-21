@@ -118,6 +118,24 @@ Graph** (read scopes for consumption + `graph:connector` / `graph.setObjects` fo
 ingestion) and **Forge** (functions, webtrigger, scheduledTrigger, KVS). Every
 required module is declared in `manifest.yml` and implemented in `src/index.js`.
 
+## Testing instructions or credentials the judges need
+
+No credentials at all. I didn't put a login, an API key or a seed file behind this — all you need is an Atlassian Cloud site where you're a site admin.
+
+Open the installation link in the Installation link field above while signed in as an admin, choose your site, review the requested scopes and click Install. The app is already deployed in production, so there's nothing for you to build or configure. If you need to find it later, the app ID is `ari:cloud:ecosystem::app/acfd8a42-75f6-412f-b948-7f95d9d06363`, which shows up in Connected apps. Please use that installation link rather than the Marketplace listing. The listing I submitted for the bonus is a separate unlicensed copy and is still waiting on Atlassian approval.
+
+Give it a minute after installing, then open a Jira Service Management issue. In the request view I found a **Threadline – Context of Record** launcher just above Activity; clicking it opens the panel.
+
+I should be straight about one thing: when I tried Jira Software and business projects, that launcher didn't appear in the new issue view, even though the module was present in the page data. The reliable route there is the project page — open any project and click **Threadline** in the left sidebar. That worked on every project I checked, so I'd start there if you don't see the panel on an issue.
+
+To try the main flow, open the panel and look at the score ring and the six-link chain with its gaps. Click **Record decision of record**, put any URL in the source field (a Confluence link is fine), add a decision maker and a short rationale, then Save. The score should change straight away. Reload the page and open the panel again — the value is still there, because it's stored in Forge KVS. In my live test it went from 0 to 14 out of 100, and stayed at 14 after a reload.
+
+On the project page, try **Run drift scan** and then the Drift tab. The Traceability tab has a CSV download, Audit gives you a JSON pack, Diagnostics shows which sources were actually used, and Agent shows the auditor transcript. If your site is empty, a clearly labelled fictional Aurora Infusion Pump dataset appears by default, so nothing is left blank.
+
+The integrations are optional. In Atlassian Administration you can enable the **Threadline Auditor** Rovo agent and the **Threadline Context** MCP server if you want to try those; the agent answers questions like "Why was this built, and is it audit-ready?" and the MCP server exposes the same ten tools. Teamwork Graph may need allowlisting on your tenant and is enrichment only — if it's unavailable, Diagnostics says so and the app still scores from Jira REST and KVS. You don't need any of that to test the core flow.
+
+The README has the full walkthrough, and support details are on the app listing and at https://threadline.mimi.money/contact if something looks off.
+
 ## Setup / configuration instructions (for judges)
 
 1. Open the **installation link** and install Threadline as a site administrator.
