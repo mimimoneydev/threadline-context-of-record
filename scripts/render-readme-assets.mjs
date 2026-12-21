@@ -56,6 +56,8 @@ await shot('banner.html', path.join(DOCS, 'banner.png'), 1600, 420, 2);
 await shot('architecture.html', path.join(DOCS, 'architecture.png'), 1440, 920, 2);
 await shot('data-flow.html', path.join(DOCS, 'data-flow.png'), 1440, 920, 2);
 await shot('summary.html', path.join(DOCS, 'readme-summary.png'), 1440, 720, 2);
+await shot('logo.html', path.join(root, 'brand', 'logo-3x2.png'), 1500, 1000, 2);
+await shot('youtube-thumbnail.html', path.join(root, 'brand', 'youtube-thumbnail.png'), 1280, 720, 1);
 
 /* ---------------------------- animated GIFs ---------------------------- */
 async function animate(file, outGif, width, height, steps = 6, stepMs = 1700) {

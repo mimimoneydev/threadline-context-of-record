@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Threadline — YouTube thumbnail</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: #0B1220; }
+  body { font-family: 'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #F8FAFC; position: relative; }
+  .bg { position: absolute; inset: 0; background:
+      radial-gradient(760px 620px at 4% 10%, rgba(94,123,255,.32), transparent 62%),
+      radial-gradient(700px 660px at 98% 92%, rgba(18,184,166,.26), transparent 62%); }
+  .grid { position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 85% at 50% 50%, #000 25%, transparent 88%);
+      mask-image: radial-gradient(ellipse 80% 85% at 50% 50%, #000 25%, transparent 88%); }
+  .threads { position: absolute; right: -60px; bottom: -120px; width: 720px; height: 720px; opacity: .30; }
+  .left { position: absolute; left: 62px; top: 92px; width: 740px; }
+  .kicker { font-size: 25px; font-weight: 700; letter-spacing: 4px; color: #8FA8FF; }
+  h1 { margin-top: 26px; font-size: 94px; font-weight: 700; letter-spacing: -3px; line-height: .96; color: #FFFFFF; text-shadow: 0 10px 30px rgba(0,0,0,.45); }
+  .amber { color: #F5C451; }
+  .sub { margin-top: 24px; font-size: 27px; font-weight: 600; color: #D5E2F6; }
+  .sub b { color: #3FD9C4; }
+  .pill { display: inline-block; margin-top: 28px; font-size: 19px; font-weight: 700; letter-spacing: 2.4px; color: #0B1220; background: #F5C451; padding: 10px 18px; border-radius: 999px; }
+  .card { position: absolute; right: 54px; top: 116px; width: 360px; height: 548px; background: rgba(17,28,52,.92); border: 1.5px solid #33508C; border-radius: 24px; box-shadow: 0 28px 70px rgba(0,0,0,.5); padding: 26px 26px 22px; text-align: center; }
+  .card .h { font-size: 15px; font-weight: 700; letter-spacing: 2.6px; color: #8FA8FF; }
+  .ring { position: relative; width: 246px; height: 246px; margin: 22px auto 8px; }
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring .mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: translateY(-6px); }
+  .ring .mid .n { font-size: 72px; font-weight: 700; letter-spacing: -2px; color: #FFFFFF; line-height: 1; }
+  .ring .mid .n span { font-size: 30px; color: #F5C451; }
+  .ring .mid .l { margin-top: 4px; font-size: 12px; letter-spacing: 1px; color: #93A6C6; }
+  .card .row { display: flex; justify-content: space-between; font-size: 17px; color: #C7D6EE; padding: 11px 4px; border-top: 1px solid #22304D; }
+  .card .row b { color: #F5C451; }
+  .good { margin-top: 14px; font-size: 18px; font-weight: 700; color: #3FD9C4; letter-spacing: 1px; }
+  .foot { position: absolute; left: 62px; bottom: 44px; font-size: 17px; font-weight: 600; letter-spacing: 1.6px; color: #7E93B8; }
+</style>
+</head>
+<body>
+  <div class="bg"></div><div class="grid"></div>
+  <svg class="threads" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="yt" x1="60" y1="150" x2="400" y2="256" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5E7BFF"/><stop offset="1" stop-color="#8E7CFF"/></linearGradient>
+      <linearGradient id="yb" x1="60" y1="370" x2="400" y2="256" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#12B8A6"/><stop offset="1" stop-color="#3FD9C4"/></linearGradient>
+    </defs>
+    <path d="M40 150 H190 C280 150 280 256 360 256" fill="none" stroke="url(#yt)" stroke-width="20" stroke-linecap="round"/>
+    <path d="M40 370 H190 C280 370 280 256 360 256" fill="none" stroke="url(#yb)" stroke-width="20" stroke-linecap="round"/>
+    <circle cx="386" cy="256" r="34" fill="#F5C451"/>
+  </svg>
+
+  <div class="left">
+    <div class="kicker">THREADLINE · CONTEXT OF RECORD</div>
+    <h1>AUDIT-READY<br><span class="amber">IN 2 MINUTES</span></h1>
+    <div class="sub">Context Confidence <b>0 → 14/100</b> on a live Jira issue</div>
+    <div class="pill">CODEGEIST 2026 · BUILT ON FORGE</div>
+  </div>
+
+  <div class="card">
+    <div class="h">CONTEXT CONFIDENCE</div>
+    <div class="ring">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="84" fill="none" stroke="#1E2C48" stroke-width="16"/>
+        <circle cx="100" cy="100" r="84" fill="none" stroke="#5E7BFF" stroke-width="16" stroke-dasharray="10 8" opacity=".55"/>
+        <circle cx="100" cy="100" r="84" fill="none" stroke="#F5C451" stroke-width="16" stroke-linecap="round" stroke-dasharray="74 528"/>
+        <circle cx="100" cy="100" r="84" fill="none" stroke="#12B8A6" stroke-width="16" stroke-linecap="round" stroke-dasharray="37 528" stroke-dashoffset="-78"/>
+      </svg>
+      <div class="mid"><div class="n">14<span>/100</span></div><div class="l">GRADE D → IMPROVING</div></div>
+    </div>
+    <div class="row"><span>Six links</span><b>explained</b></div>
+    <div class="row"><span>Blocking gaps</span><b>3 → 2</b></div>
+    <div class="row"><span>Reload</span><b>persists</b></div>
+    <div class="good">✓ DECISION OF RECORD SAVED</div>
+  </div>
+
+  <div class="foot">JIRA · ROVO AGENT · ATLASSIAN MCP · TEAMWORK GRAPH · FORGE KVS</div>
+</body>
+</html>

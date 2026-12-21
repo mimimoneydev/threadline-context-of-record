@@ -37,6 +37,8 @@ blocks audit-readiness even when the score is high.
 |---|---|---|
 | Logo (light / dark) | `brand/logo-primary.png`, `brand/logo-primary-dark.png` | Project thumbnail, Devpost header |
 | Logo mark | `brand/logo-mark.png` | App icon / avatar |
+| Logo — 3:2 lockup (new) | `brand/logo-3x2.png` | Presentable project logo (3000×2000 PNG) |
+| YouTube thumbnail (new) | `brand/youtube-thumbnail.png` | YouTube video thumbnail (1280×720 PNG) |
 | Brand preview sheet | `brand/logo-preview.png` | Overview of the logo system |
 | Architecture diagram | `docs/architecture.png` | Main image in the Devpost description |
 | **Live demo video (new)** | `demo/threadline-live-demo.mp4` | Primary video for YouTube — 1:05, 1080p, narrated + captioned, recorded on the deployed app |

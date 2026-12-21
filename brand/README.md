@@ -25,6 +25,9 @@ The palette matches the product UI: deep navy `#0B1220`, blue `#5E7BFF`, violet
 | `logo-stacked.svg` / `logo-stacked.png` (1600×1080) | Square/vertical contexts, **light** |
 | `logo-stacked-dark.svg` / `logo-stacked-dark.png` | Square/vertical contexts, **dark** |
 | `logo-preview.png` | Contact sheet of all variants and small sizes |
+| `logo-3x2.png` (3000×2000) | Presentable 3:2 logo lockup for project pages, submissions and social use |
+| `youtube-thumbnail.png` (1280×720) | YouTube video thumbnail — "Audit-ready in 2 minutes" |
+| `marketplace-logo-144.png` (144²) | Atlassian Marketplace app logo |
 
 The app icon shipped with the Forge app lives at
 `static/threadline/assets/threadline.svg` (64×64 version of the mark).
