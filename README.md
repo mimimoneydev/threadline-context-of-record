@@ -358,7 +358,7 @@ demo/                      Demo videos, transcripts, screenshots, demo dataset
 | **Best Agents** | `rovo:agent` “Threadline Auditor” + two reusable `rovo:skill` modules (`audit-readiness`, `impact-analysis`) and 10 actions. |
 | **Best app with Atlassian MCP** | `rovo:mcp` exposes the same 10 tools to Rovo Studio and any third-party MCP client. |
 | **Best apps with Teamwork Graph integration** | Consumes the graph via `read:graph:*` scopes **and** ingests evidence via `graph:connector` + `graph.setObjects()`. |
-| **Best Marketplace published app** | Publish an unlicensed copy to the Atlassian Marketplace (see *Deploy your own copy*). |
+| **Best Marketplace published app** | **Submitted for listing (21 Dec 2026, pending approval):** [Marketplace listing](https://marketplace.atlassian.com/apps/3175660883) · [review ticket](https://ecosystem.atlassian.net/browse/ECOHELP-200834). A separate unlicensed copy was listed so the judges' installation link stays valid. |
 
 > Prize rule: one Submission may win at most one Grand/Category prize **and** one Bonus prize. Threadline is built to be *eligible* for all four bonuses; the rules cap the actual award at one.
 

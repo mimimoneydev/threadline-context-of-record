@@ -109,4 +109,9 @@ satisfies it. Run `npm run submit:check` for the automated version.
 - [ ] Upload `demo/threadline-live-demo.mp4` to YouTube as **public** and paste
       the URL into Devpost (original `demo/threadline-demo.mp4` kept as backup).
 - [ ] Paste the Devpost form from `DEVPOST_FORM.md` and submit.
-- [ ] (Optional) Publish the unlicensed Marketplace copy for that bonus.
+- [x] Marketplace bonus submitted for listing (21 Dec 2026): app **Threadline — Context of Record**
+      (app key `com.threadline.contextofrecord`, marketplace app ID `3175660883`, version 2.0.0,
+      free). Listed from a separate unlicensed copy so the judges' installation link stays valid.
+      - Listing: https://marketplace.atlassian.com/apps/3175660883
+      - Review ticket: https://ecosystem.atlassian.net/browse/ECOHELP-200834
+      - Status: pending Atlassian approval (version PUBLIC).

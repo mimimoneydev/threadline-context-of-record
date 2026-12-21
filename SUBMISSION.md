@@ -7,8 +7,11 @@
 
 - **Category:** Apps for Specialized Industries
 - **Bonus prizes selected:** Best Agents, Best app with Atlassian MCP, Best apps
-  with Teamwork Graph integration (eligible for all three; rules cap the award at
-  one bonus).
+  with Teamwork Graph integration, **Best Marketplace published app** (eligible for
+  all four; rules cap the award at one bonus).
+- **Marketplace bonus:** submitted for listing 21 Dec 2026 — pending approval.
+  Listing: https://marketplace.atlassian.com/apps/3175660883 ·
+  review ticket: https://ecosystem.atlassian.net/browse/ECOHELP-200834
 
 ## One-line description
 

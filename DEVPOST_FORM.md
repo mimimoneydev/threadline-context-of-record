@@ -20,8 +20,18 @@ Apps for Specialized Industries
 - Best Agents — Rovo/Assignable agents
 - Best app with Atlassian MCP
 - Best apps with Teamwork Graph integration
+- **Best Marketplace published app** — submitted for listing
 
 (One submission can win at most one category prize + one bonus prize.)
+
+## Marketplace listing (Best Marketplace published app bonus)
+
+Submitted for listing on 21 Dec 2026 — **pending Atlassian approval**:
+
+- Listing: https://marketplace.atlassian.com/apps/3175660883
+- Marketplace review ticket: https://ecosystem.atlassian.net/browse/ECOHELP-200834
+- App key: `com.threadline.contextofrecord` · version 2.0.0 (build 2000000) · Free ("Commercial - no charge")
+- A separate unlicensed copy was listed so the judges' installation link below remains valid.
 
 ## Installation link for judges
 
