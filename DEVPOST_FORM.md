@@ -131,6 +131,14 @@ Drift should be event-driven too. A nightly scan is fine, but the moment a decis
 
 On the platform side I'd like multi-app compatibility for Jira and Confluence, plus Slack or Teams digests so drift shows up where teams already work. Longer term, I want Context Confidence to be a signal other tools can consume. Test coverage became normal for code; I think confidence in the why can become normal for engineering decisions.
 
+## Experience building with Forge
+
+What worked well was being able to stay in one place. I built the scoring engine as a plain JavaScript module with no Atlassian calls, then hung Jira REST, Forge KVS, the Rovo actions and the MCP tools around it. Since the engine is pure, I could test it locally and know the same code was running in production, in the agent and in the demo. Custom UI made it simple to ship one bundle into two surfaces — the issue panel and the project page — with the same visual language. KVS was straightforward too, and it saved me when I needed the score to survive a reload: I recorded a decision on a live Jira issue, the score went from 0 to 14, and it stayed at 14 after a full page refresh.
+
+What I struggled with was mostly the edges. The manifest caught me more than once — one action description was 303 characters against a 255 limit, which would have broken the deploy, and the first webtrigger smoke test failed because I'd missed the `storage:app` scope. Lint passed while the schema validator failed, so I learned to run both. The Forge runtime download kept timing out through the proxy here, and I ended up pointing the CLI at a local copy. Teamwork Graph was the other big one: it's in Preview and may need allowlisting, so I made it enrichment only and had the UI say exactly which sources were used. The Rovo action contract wasn't quite consistent between the docs and the tutorials either, so I checked the real handler signature before building on it.
+
+What I'd improve: better end-to-end examples for Rovo plus MCP together, and earlier, more specific feedback from the manifest validator — point at the exact field and why it fails rather than making me hunt. I'd also like a local Custom UI preview that behaves like the real iframe with the bridge context available. I worked around it with a lazy bridge import and a timeout fallback, but that was my own scaffolding. Last, Teamwork Graph access shouldn't depend on manual allowlisting for each site; a simple enable switch in the Developer Console would make apps like mine much easier to demo consistently.
+
 ## How it meets the main technology requirement
 
 Threadline is a Forge app end to end. There's no separate web host or outside backend — everything is declared in the manifest and runs as Forge functions with one Custom UI bundle. On top of that I used three Atlassian capabilities: Jira, Rovo and Teamwork Graph.
