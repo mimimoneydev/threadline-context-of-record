@@ -2,7 +2,7 @@
   <img src="docs/banner.png" alt="Threadline — Context of Record. Context Confidence is to traceability what test coverage is to code." width="100%" />
 </p>
 
-<h1 align="center">Threadline — Context of Record</h1>
+<h1 align="center">Threadline - Context of Record</h1>
 
 <p align="center">
   <b>Context Confidence is to traceability what test coverage is to code.</b><br/>
